@@ -1,0 +1,13 @@
+[project]
+name = "math-service"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pytest>=9.2.0",
+]
+
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
