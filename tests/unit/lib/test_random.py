@@ -1,5 +1,7 @@
-from internal.lib.random import random_int_exclude_zero, random_float_exclude_zero
 from decimal import Decimal
+
+from internal.lib.random import random_float_exclude_zero, random_int_exclude_zero
+
 
 class TestRandom:
     def test_random_int_exclude_zero_default(self):

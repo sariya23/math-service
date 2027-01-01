@@ -1,7 +1,10 @@
-from internal.core.linear_equation import LinearEquation, ErrorParameterUndefinied
-from internal.core.sign import Sign
 from decimal import Decimal
+
 import pytest
+
+from internal.core.linear_equation import ErrorParameterUndefinied, LinearEquation
+from internal.core.sign import Sign
+
 
 class TestLinearEquastion:
     def test_generate_simple_equation_plus_integer(self):

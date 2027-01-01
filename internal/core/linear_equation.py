@@ -1,7 +1,9 @@
+from decimal import Decimal
+
 from internal.core.sign import Sign
 from internal.lib.number import is_int
-from internal.lib.random import random_int_exclude_zero, random_float_exclude_zero
-from decimal import Decimal
+from internal.lib.random import random_float_exclude_zero, random_int_exclude_zero
+
 
 class ErrorParameterUndefinied(Exception):
     pass

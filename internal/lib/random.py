@@ -1,5 +1,6 @@
-from random import randint, choice
 from decimal import Decimal
+from random import choice, randint
+
 
 def random_int_exclude_zero(start: int = 1, end: int = 1000) -> int:
     random_int = randint(start, end)

@@ -1,5 +1,7 @@
 import pytest
+
 from internal.lib.number import is_int
+
 
 class TestLibNumber:
     @pytest.mark.parametrize("value,expected", [
