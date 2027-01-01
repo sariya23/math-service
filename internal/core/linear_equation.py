@@ -10,9 +10,9 @@ class ErrorParameterUndefinied(Exception):
 
 class LinearEquation: 
     def __init__(self) -> None:
-        self.__a = None
-        self.__x = None
-        self.__answer = None
+        self.__a: int | Decimal | None = None
+        self.__x: int | Decimal | None = None
+        self.__answer: int | Decimal | None = None
     
     @property
     def a(self) -> Decimal | int:
@@ -39,6 +39,8 @@ class LinearEquation:
         return self.__answer
        
     def generate_simple(self, *, sign: Sign, with_float: bool):
+        a: int | Decimal
+        answer: int | Decimal
         if not with_float:
             a, answer = random_int_exclude_zero(), random_int_exclude_zero()
         else:
@@ -51,5 +53,7 @@ class LinearEquation:
                 self.__x = self.__answer - self.__a
     
     def __repr__(self) -> str:
+        if self.__x is None:
+            return "LinearEquation()"
         return f"{self.__a} {'+ ' + str(self.__x) if self.__x > 0 else '- ' + str(abs(self.__x))} = {self.__answer}"
         
