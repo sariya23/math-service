@@ -1,5 +1,10 @@
 from internal.core.sign import Sign
-from internal.lib.random import random_int_exclude_zero
+from internal.lib.number import is_int
+from internal.lib.random import random_int_exclude_zero, random_float_exclude_zero
+from decimal import Decimal
+
+class ErrorParameterUndefinied(Exception):
+    pass
 
 class LinearEquation: 
     def __init__(self) -> None:
@@ -8,19 +13,34 @@ class LinearEquation:
         self.__answer = None
     
     @property
-    def a(self) -> None | float:
+    def a(self) -> Decimal | int:
+        if self.__a is None:
+            raise ErrorParameterUndefinied()
+        if is_int(value=self.__a):
+            return int(self.__a)
         return self.__a
     
     @property
-    def x(self) -> None | float:
+    def x(self) -> Decimal | int:
+        if self.__x is None:
+            raise ErrorParameterUndefinied()
+        if is_int(value=self.__x):
+            return int(self.__x)
         return self.__x
     
     @property
-    def answer(self) -> None | float:
+    def answer(self) -> Decimal | int:
+        if self.__answer is None:
+            raise ErrorParameterUndefinied()
+        if is_int(value=self.__answer):
+            return int(self.__answer)
         return self.__answer
        
-    def generate_simple(self, sign: Sign):
-        a, answer = random_int_exclude_zero(), random_int_exclude_zero()
+    def generate_simple(self, *, sign: Sign, with_float: bool):
+        if not with_float:
+            a, answer = random_int_exclude_zero(), random_int_exclude_zero()
+        else:
+            a, answer = random_float_exclude_zero(), random_float_exclude_zero()
         self.__a = a
         self.__answer = answer
         match sign:
