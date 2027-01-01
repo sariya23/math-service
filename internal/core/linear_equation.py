@@ -1,4 +1,5 @@
 from internal.core.sign import Sign
+from internal.lib.random import random_int_exclude_zero
 
 class LinearEquation: 
     def __init__(self) -> None:
@@ -19,6 +20,14 @@ class LinearEquation:
         return self.__answer
        
     def generate_simple(self, sign: Sign):
-        self.__a = 20
-        self.__x = 20 
-        self.__answer = 40
+        a, answer = random_int_exclude_zero(), random_int_exclude_zero()
+        self.__a = a
+        self.__answer = answer
+        match sign:
+            # a + x = answer
+            case Sign.PLUS:
+                self.__x = self.__answer - self.__a
+    
+    def __repr__(self) -> str:
+        return f"{self.__a} {'+ ' + str(self.__x) if self.__x > 0 else '- ' + str(abs(self.__x))} = {self.__answer}"
+        

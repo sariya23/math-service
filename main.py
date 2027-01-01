@@ -1,6 +1,6 @@
-def main():
-    print("Hello from math-service!")
+from internal.core.linear_equation import LinearEquation
+from internal.core.sign import Sign
 
-
-if __name__ == "__main__":
-    main()
+l = LinearEquation()
+l.generate_simple(sign=Sign.PLUS)
+print(l)
