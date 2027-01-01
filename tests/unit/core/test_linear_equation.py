@@ -1,6 +1,7 @@
-from internal.core.linear_equation import LinearEquation
+from internal.core.linear_equation import LinearEquation, ErrorParameterUndefinied
 from internal.core.sign import Sign
 from decimal import Decimal
+import pytest
 
 class TestLinearEquastion:
     def test_generate_simple_equation_plus_integer(self):
@@ -20,3 +21,18 @@ class TestLinearEquastion:
         assert isinstance(linear_equastion.x, (int, Decimal))
         assert isinstance(linear_equastion.answer, Decimal)
         assert linear_equastion.a + linear_equastion.x == linear_equastion.answer
+    
+    def test_linear_equation_exception_undefinied_parameter_a(self):
+        linear_equastion = LinearEquation()
+        with pytest.raises(ErrorParameterUndefinied):
+            _ = linear_equastion.a
+
+    def test_linear_equation_exception_undefinied_parameter_x(self):
+        linear_equastion = LinearEquation()
+        with pytest.raises(ErrorParameterUndefinied):
+            _ = linear_equastion.x
+
+    def test_linear_equation_exception_undefinied_parameter_answer(self):
+        linear_equastion = LinearEquation()
+        with pytest.raises(ErrorParameterUndefinied):
+            _ = linear_equastion.answer
